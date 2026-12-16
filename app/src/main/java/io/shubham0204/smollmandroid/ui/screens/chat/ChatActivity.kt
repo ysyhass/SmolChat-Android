@@ -33,6 +33,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import io.shubham0204.smollmandroid.ui.screens.settings.RootTweaksScreen
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -112,6 +115,9 @@ private data class EditChatSettingsRoute(val chat: Chat, val modelContextSize: I
 
 @Serializable
 private object GlobalChatSettingsRoute
+
+@Serializable
+private object RootTweaksRoute
 
 class ChatActivity : ComponentActivity() {
 
@@ -202,6 +208,9 @@ class ChatActivity : ComponentActivity() {
                             globalSettings = uiState.globalChatSettings,
                         )
                     }
+                    composable<RootTweaksRoute> {
+                        RootTweaksScreen()
+                    }
                     composable<GlobalChatSettingsRoute> {
                         val uiState by
                         viewModel.uiState.collectAsStateWithLifecycle(
@@ -243,6 +252,7 @@ class ChatActivity : ComponentActivity() {
                                 )
                             },
                             onBenchmarkModelClick = { navController.navigate(BenchmarkModelRoute) },
+                            onRootTweaksClick = { navController.navigate(RootTweaksRoute) },
                             onGlobalSettingsClick = {
                                 navController.navigate(GlobalChatSettingsRoute)
                             },
@@ -303,6 +313,7 @@ fun ChatActivityScreenUI(
     onEditChatParamsClick: (Chat, Int) -> Unit,
     onBenchmarkModelClick: () -> Unit,
     onGlobalSettingsClick: () -> Unit = {},
+    onRootTweaksClick: () -> Unit = {},
     onEvent: (ChatScreenUIEvent) -> Unit,
 ) {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -324,6 +335,9 @@ fun ChatActivityScreenUI(
         ) {
             Scaffold(
                 modifier = Modifier.fillMaxSize(),
+                // safeDrawing includes the IME, so the content area shrinks when the keyboard opens
+                // and the newest messages stay visible above the input bar.
+                contentWindowInsets = WindowInsets.safeDrawing,
                 topBar = {
                     TopAppBar(
                         modifier = Modifier.shadow(2.dp),
@@ -353,6 +367,13 @@ fun ChatActivityScreenUI(
                             }
                         },
                         actions = {
+                            IconButton(onClick = onRootTweaksClick) {
+                                Icon(
+                                    FeatherIcons.Cpu,
+                                    contentDescription = "Root and performance",
+                                    tint = MaterialTheme.colorScheme.secondary,
+                                )
+                            }
                             Box {
                                 IconButton(
                                     onClick = {

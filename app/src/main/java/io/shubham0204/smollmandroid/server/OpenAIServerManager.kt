@@ -39,6 +39,7 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
 import io.shubham0204.smollm.SmolLM
+import io.shubham0204.smollmandroid.system.TweakSettings
 import io.shubham0204.smollmandroid.data.AppDB
 import io.shubham0204.smollmandroid.data.LLMModel
 import kotlinx.coroutines.CoroutineScope
@@ -593,6 +594,7 @@ class OpenAIServerManager(private val appDB: AppDB) {
             smolLM.load(
                 modelPath = model.path,
                 params =
+                    TweakSettings.toInferenceParams(
                     SmolLM.InferenceParams(
                         minP = config.minP,
                         temperature = config.temperature,
@@ -606,6 +608,7 @@ class OpenAIServerManager(private val appDB: AppDB) {
                         numThreads = config.numThreads,
                         useMmap = true,
                         useMlock = false,
+                    ),
                     ),
             )
             loadedModel = model

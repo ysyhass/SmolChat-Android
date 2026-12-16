@@ -17,6 +17,8 @@
 package io.shubham0204.smollmandroid
 
 import android.app.Application
+import io.shubham0204.smollmandroid.system.SelfProtection
+import io.shubham0204.smollmandroid.system.TweakSettings
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import org.koin.ksp.generated.module
@@ -24,6 +26,8 @@ import org.koin.ksp.generated.module
 class SmolChatApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        TweakSettings.init(this)
+        if (TweakSettings.protectSelf) Thread { SelfProtection.apply() }.start()
         startKoin {
             androidContext(this@SmolChatApplication)
             modules(KoinAppModule().module)

@@ -27,6 +27,7 @@ import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.shubham0204.smollm.SmolLM
+import io.shubham0204.smollmandroid.system.TweakSettings
 import io.shubham0204.smollmandroid.R
 import io.shubham0204.smollmandroid.data.AppDB
 import io.shubham0204.smollmandroid.data.Chat
@@ -234,6 +235,7 @@ class ChatScreenViewModel(
             smolLMManager.load(
                 chat,
                 model.path,
+                TweakSettings.toInferenceParams(
                 SmolLM.InferenceParams(
                     chat.minP,
                     chat.temperature,
@@ -245,6 +247,7 @@ class ChatScreenViewModel(
                     chat.useMlock,
                     chat.nGpuLayers,
                     chat.enableCpuInference,
+                ),
                 ),
                 onError = { e ->
                     _uiState.update { it.copy(modelLoadingState = ModelLoadingState.FAILURE) }

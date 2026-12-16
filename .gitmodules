@@ -1,4 +1,4 @@
-[submodule "external/llama.cpp"]
+[submodule "llama.cpp"]
 	path = external/llama.cpp
 	url = https://github.com/ggerganov/llama.cpp
 [submodule "external/cpu_features"]
