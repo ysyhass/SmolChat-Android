@@ -72,6 +72,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import compose.icons.FeatherIcons
+import compose.icons.feathericons.Cpu
 import compose.icons.feathericons.Menu
 import compose.icons.feathericons.MoreVertical
 import io.shubham0204.smollmandroid.R
